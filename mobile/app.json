@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "StorePilot",
+    "slug": "storepilot",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "storepilot",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.storepilot.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#7C3AED",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "package": "com.storepilot.app"
+    },
+    "plugins": ["expo-router"],
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
