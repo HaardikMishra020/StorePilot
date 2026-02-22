@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Store, ReceiptText, LayoutDashboard, LogOut, Menu, X,
+  Store, ReceiptText, LayoutDashboard, LogOut, Menu, X, Package,
   Plus, Users, ChevronRight, BarChart2, Truck, UserCog, Receipt, Settings
 } from "lucide-react";
 import { useState, useEffect } from "react";

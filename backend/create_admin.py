@@ -4,7 +4,7 @@ import os
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from app.database import SessionLocal, Base, engine
-from app.models import User
+from app.models import User,Organization
 from app.auth import hash_password
 
 Base.metadata.create_all(bind=engine)
@@ -23,12 +23,28 @@ existing = db.query(User).filter(User.email == email).first()
 if existing:
     print(f"User {email} already exists!")
     sys.exit(1)
+org_name = input("Organization name: ").strip()
+
+# Reuse organization if it already exists
+org = db.query(Organization).filter(
+    Organization.name == org_name
+).first()
+
+# Otherwise create one
+if not org:
+    org = Organization(
+        name=org_name,
+    )
+    db.add(org)
+    db.commit()
+    db.refresh(org)
 
 user = User(
     name=name,
     email=email,
     password_hash=hash_password(password),
     role="admin",
+    org_id=org.id
 )
 db.add(user)
 db.commit()
